@@ -1,1 +1,1 @@
-au BufNewFile,BufRead *.njk setf html
+au BufNewFile,BufRead *.njk setf htmldjango
