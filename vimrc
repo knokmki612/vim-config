@@ -30,24 +30,29 @@ let g:coc_global_extensions = [
 set smartindent
 inoremap <S-Tab> <C-d>
 " 文字エンコード関係
+scriptencoding utf-8
 set fileencoding=utf-8
 set fileencodings=utf-8,sjis,euc-jp,iso-2022-jp
-set encoding=utf-8
-" ファイル種別の設定ができるように
-filetype plugin on
+if !has('nvim')
+  set encoding=utf-8
+endif
+" ファイル種別・インデント・構文の有効化
+filetype plugin indent on
+syntax enable
 " ファイル更新の検出ができるように
 set backupcopy=yes
 " 検索語句のマークをクリア
 nnoremap <silent> <C-L> :noh<C-L><CR>
 " 検索時にハイライトする
 set hlsearch
-" 色付け
-if &t_Co < 256
+" 色付け（truecolor 優先、非対応端末は 256 色）
+if has('termguicolors') && ($COLORTERM ==# 'truecolor' || $COLORTERM ==# '24bit')
+  set termguicolors
+elseif &t_Co < 256
   set t_Co=256
 endif
 set background=dark
 colorscheme hybrid
-syntax enable
 " swpファイルの出力先変更
 set directory=~/.vim
 " ファイルの再読み込み
